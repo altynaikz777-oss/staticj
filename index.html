@@ -31,9 +31,7 @@
         left: 0;
         background-image: url(images/bg-header-desktop.svg);
       "
-    >
-      <button>Click me!</button>
-    </div>
+    ></div>
     <div
       class="main"
       style="display: flex; flex-direction: column; margin-top: 100px"
@@ -43,6 +41,7 @@
     const btn = document.querySelector("button");
     const main = document.querySelector(".main");
     const URL = "./data.json";
+
     async function addNewCard() {
       const promise = await fetch(URL);
       const data = await promise.json();
@@ -50,8 +49,9 @@
         const myCard = document.createElement("div");
         myCard.innerHTML = `
          <div
-      class="card"
+      class="cardall"
       style="
+       display: flex;
         width: 1100px;
         height: 120px;
         background-color: #fff;
@@ -122,7 +122,7 @@
           </p>
         </div>
         <div style="display: flex; gap: 10px; margin-left: 400px">
-          <span
+          <button class="btnRole"
             style="
               background-color: hsl(180, 14%, 20%);
               color: white;
@@ -131,14 +131,65 @@
               border-radius: 10px;
               padding: 5px;
             "
-            >${data[i].languages}</span
+            >${data[i].role}</button
           >
+           <button class="btnLvl"
+            style="
+              background-color: hsl(180, 14%, 20%);
+              color: white;
+              font-family: sans-serif;
+              font-size: 14px;
+              border-radius: 10px;
+              padding: 5px;
+            "
+            >${data[i].level}</button
+          >
+           <button
+            style="
+              background-color: hsl(180, 14%, 20%);
+              color: white;
+              font-family: sans-serif;
+              font-size: 14px;
+              border-radius: 10px;
+              padding: 5px;
+            "
+            >${data[i].languages}</button
+          >
+
         </div>
       </div>
       </div>
       `;
-
         main.appendChild(myCard);
+
+        const roles = main.querySelectorAll(".btnRole");
+        roles.forEach((role) => {
+          role.addEventListener("click", function () {
+            const value = role.textContent;
+            const cards = main.querySelectorAll(".cardall");
+            cards.forEach((card) => {
+              if (card.textContent.includes(value)) {
+                card.style.display = "flex";
+              } else {
+                card.style.display = "none";
+              }
+            });
+          });
+        });
+        const levels = main.querySelectorAll(".btnLvl");
+        levels.forEach((level) => {
+          level.addEventListener("click", function () {
+            const value = level.textContent;
+            const cards = main.querySelectorAll(".cardall");
+            cards.forEach((card) => {
+              if (card.textContent.includes(value)) {
+                card.style.display = "flex";
+              } else {
+                card.style.display = "none";
+              }
+            });
+          });
+        });
         const newBro = myCard.querySelector(".new");
         const lastBro = myCard.querySelector(".featured");
         if (data[i].new === true) {
@@ -154,6 +205,6 @@
         }
       }
     }
-    btn.addEventListener("click", addNewCard);
+    window.onload = addNewCard;
   </script>
 </html>
